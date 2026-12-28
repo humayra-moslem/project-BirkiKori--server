@@ -21,7 +21,7 @@ import uploadRouter from "./modules/upload/route.js";
 
 const app = express();
 
-const clientUrl = (process.env.CLIENT_URL || "http://localhost:3000").replace(/^https:\/\/localhost/, "http://localhost");
+const clientUrl = (process.env.CLIENT_URL );
 app.use(cors({
   origin: [clientUrl.replace(/\/+$/, ""), "http://localhost:3000"],
   credentials: true,
