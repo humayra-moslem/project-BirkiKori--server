@@ -23,7 +23,7 @@ const app = express();
 
 const clientUrl = (process.env.CLIENT_URL );
 app.use(cors({
-  origin: [clientUrl.replace(/\/+$/, ""), "http://localhost:3000"],
+  origin: ["https://bikrikori-client.vercel.app"],
   credentials: true,
 }));
 

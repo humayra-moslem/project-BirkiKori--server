@@ -17,14 +17,25 @@ const strField = (over = {}) => ({ type: "string", required: false, input: true,
  * Role / sellerStatus are sanitized server-side: a client can never
  * self-assign "admin" or pre-approve itself as a seller.
  */
-export const auth = betterAuth({
+
+  export const auth = betterAuth({
   database: mongodbAdapter(database),
-  baseURL: process.env.BETTER_AUTH_URL || "http://localhost:5000",
+
+  baseURL: process.env.BETTER_AUTH_URL,
   secret: process.env.BETTER_AUTH_SECRET,
+
   trustedOrigins: [
-    process.env.CLIENT_URL || "http://localhost:3000",
-    "http://localhost:3000",
+    "https://bikrikori-client.vercel.app",
   ],
+
+  advanced: {
+    defaultCookieAttributes: {
+      sameSite: "none",
+      secure: true,
+      httpOnly: true,
+    },
+  },
+  
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
