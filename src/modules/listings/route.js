@@ -108,7 +108,7 @@ router.post("/", verifyToken, requireApprovedSeller, asyncHandler(async (req, re
   ok(res, { _id: r.insertedId, ...doc }, 201);
 }));
 
-router.put("/:id", verifyToken, requireApprovedSeller, asyncHandler(async (req, res) => {
+const updateListing = asyncHandler(async (req, res) => {
   if (!isValidId(req.params.id)) throw new ApiError(400, "Invalid listing id");
   await ownedOrAdmin(req, req.params.id);
   const data = validateBody(req.body || {}, true);
@@ -120,7 +120,11 @@ router.put("/:id", verifyToken, requireApprovedSeller, asyncHandler(async (req, 
   data.updatedAt = new Date();
   const r = await listingsCol().updateOne({ _id: new ObjectId(req.params.id) }, { $set: data });
   ok(res, { modified: r.modifiedCount });
-}));
+});
+
+// Frontend edit form sends PATCH; keep PUT for backward compatibility.
+router.put("/:id", verifyToken, requireApprovedSeller, updateListing);
+router.patch("/:id", verifyToken, requireApprovedSeller, updateListing);
 
 router.delete("/:id", verifyToken, asyncHandler(async (req, res) => {
   if (!isValidId(req.params.id)) throw new ApiError(400, "Invalid listing id");

@@ -26,6 +26,10 @@ const strField = (over = {}) => ({ type: "string", required: false, input: true,
 
   trustedOrigins: [
     "https://bikrikori-client.vercel.app",
+    // Local development frontend origins.
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(",").map((o) => o.trim()).filter(Boolean) : []),
   ],
 
   advanced: {

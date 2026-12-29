@@ -22,8 +22,20 @@ import uploadRouter from "./modules/upload/route.js";
 const app = express();
 
 const clientUrl = (process.env.CLIENT_URL );
+const allowedOrigins = [
+  "https://bikrikori-client.vercel.app",
+  ...(clientUrl ? clientUrl.split(",").map((o) => o.trim()).filter(Boolean) : []),
+];
+// Local development (Next.js on http://localhost:3000 etc.) must be allowed too,
+// otherwise the browser blocks every API response and the UI looks empty.
+const isLocalDevOrigin = (origin) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 app.use(cors({
-  origin: ["https://bikrikori-client.vercel.app"],
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin) || isLocalDevOrigin(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`Origin ${origin} not allowed by CORS`));
+  },
   credentials: true,
 }));
 
